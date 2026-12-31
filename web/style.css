@@ -1,0 +1,311 @@
+:root {
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--outline);
+  background: #faf9ff;
+  --outline: #211f42;
+  --sage: #c9e9c6;
+  --peach: #ffbc9c;
+  --accent: #5651d9;
+  --line: #e4e2f2;
+  --muted: #645f7b;
+  --gutter: clamp(20px, 2.35vw, 48px);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ul { margin: 0 }
+button, select {
+  font: inherit; color: inherit; cursor: pointer; background: none; padding: 0; border: none;
+}
+button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 7px }
+button:hover { color: var(--accent) }
+button:disabled { cursor: default; color: #bcc5d4 }
+button:focus-visible, select:focus-visible { outline: 3px solid #91adff; outline-offset: 2px }
+svg { flex: none }
+svg.lucide { width: 17px; height: 17px; stroke-width: 1.85 }
+code { font: 500 13px/1.5 "SFMono-Regular", Consolas, monospace; color: #576782 }
+#root { display: flex; flex-direction: column; height: 100dvh; min-height: 620px }
+header, .brand, .live, .readonly, .switch, nav, .heading, .overview, .description, .count, .line,
+.panel-heading, .pager, .identity, .controls, .badge, .legend, h3, .hint, .warning b, .error-banner {
+  display: flex; align-items: center; gap: 8px;
+}
+header {
+  padding: 0 var(--gutter); background: white; border-bottom: 1px solid var(--line);
+  height: 68px; gap: 20px; flex: none;
+}
+.brand { flex: none; white-space: nowrap; gap: 10px; line-height: 1.15 }
+.brand span { font-size: 20px; font-weight: 750; letter-spacing: -.7px }
+.brand small { margin-left: 12px; color: #596985; font-size: 14px; font-weight: 560 }
+.switch { position: relative; min-width: 0; gap: 0; color: #54627d }
+.switch::before, .readonly::before {
+  content: ""; display: block; width: 1px; height: 22px; background: var(--line); margin-right: 20px;
+}
+.switch select {
+  min-width: 0; max-width: 38vw; padding: 6px 32px 6px 38px; appearance: none; text-overflow: ellipsis;
+  background: #faf9ff; border: 1px solid var(--line); border-radius: 9px; font-weight: 540; color: #383550;
+}
+.project + .switch::before { display: none }
+.project + .switch svg:first-child { left: 12px }
+.switch select:hover { background: #eff1f9 }
+.switch svg { position: absolute; left: 33px; pointer-events: none }
+.switch svg:last-child { left: auto; right: 10px; width: 15px }
+.live, .readonly { font-size: 13px; color: var(--muted) }
+.readonly::before { margin-right: 10px }
+.live { margin-left: auto; white-space: nowrap; color: #966426 }
+.live.online { color: #19785f }
+i { display: inline-block; background: currentColor; border-radius: 50%; width: 7px; height: 7px }
+.live i { box-shadow: 0 0 0 4px #ffa50013 }
+.online i { background: #58e5b6; box-shadow: 0 0 0 2px var(--outline) }
+main { padding: 0 var(--gutter) 26px; display: flex; flex: 1; min-height: 0; flex-direction: column }
+nav { margin-top: 18px; font-size: 13px; flex-wrap: wrap; color: var(--muted); overflow-wrap: anywhere }
+nav button { color: var(--accent) }
+nav button:hover { text-decoration: underline }
+nav svg.lucide { width: 14px; color: #969fb1 }
+nav .parent { padding: 3px 9px; background: #e8ebfa; color: #404aab; font-weight: 550 }
+nav .parent svg { color: inherit }
+nav .parent:hover { background: #dfe4fc; text-decoration: none }
+.overview { justify-content: space-between; padding: 26px 0 23px; gap: 28px }
+nav + .overview { padding-top: 10px }
+.intro { min-width: 0 }
+.heading { gap: 12px }
+h1, .description > span, .card strong, .card code, .hint span, .meter .line span {
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+h1 { font-size: clamp(23px, 2vw, 30px); line-height: 1.35; letter-spacing: -.6px }
+.phase, .badge {
+  background: var(--tint, #e7ebf3); color: var(--ink, #627089); font-size: 12px; font-weight: 560;
+  padding: 3px 8px; border-radius: 6px; line-height: 1.5; flex: none; gap: 4px;
+}
+.phase.active { background: #e7e4ff; color: #443cbd }
+.description { color: var(--muted); margin-top: 7px; gap: 12px }
+.description button { font-size: 13px; color: #535ab9; flex: none }
+.description svg.lucide { width: 15px }
+dialog {
+  width: min(580px, 90vw); margin: auto; border: none; color: inherit; border-radius: 18px; padding: 28px;
+  box-shadow: 0 20px 60px #121d4130; overflow-wrap: anywhere;
+}
+dialog::backdrop { background: #14223a66 }
+dialog button { float: right; padding: 6px }
+dialog p { margin: 22px 0; white-space: pre-wrap }
+dialog small { color: var(--muted) }
+.count { flex: none; gap: 10px; color: #45526c; font-size: 13px }
+.count svg { width: 42px; transform: rotate(-90deg); fill: none; stroke-width: 4.5; stroke: #e5e2f7 }
+.count circle + circle { stroke: var(--accent) }
+.count b { font-size: 19px; color: #1b263e }
+.count small { display: block; font-size: 12px; color: var(--muted) }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) clamp(324px, 25vw, 414px); gap: 20px; min-height: 0; flex: 1 }
+section, aside {
+  border: 1px solid #d5d2e8; border-radius: 16px; overflow: hidden; background: white;
+  box-shadow: 0 3px 0 #e7e5f5;
+  display: flex; flex-direction: column; min-height: 0;
+}
+.panel-heading {
+  flex: none; padding: 14px 20px; font-weight: 630; font-size: 15px;
+  border-bottom: 1px solid var(--line); min-height: 56px;
+}
+.panel-heading > svg.lucide { color: var(--accent); width: 18px; height: 18px; stroke-width: 2.2 }
+
+/* Keep the legend quiet until a status is selected. */
+.legend { margin-left: auto; flex-wrap: wrap; gap: 4px 6px; font-size: 12px; font-weight: 500 }
+.legend button { gap: 5px; padding: 4px 7px; color: #55637b; white-space: nowrap }
+.legend button:hover, .legend button[aria-pressed=true] { background: var(--tint); color: var(--ink) }
+.legend button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--edge) }
+.legend svg.lucide { width: 14px; height: 14px; stroke-width: 2.3; color: var(--dot) }
+.running { --ink: #3932ab; --tint: #eae8ff; --dot: var(--accent); --edge: #918cec; --surface: var(--accent) }
+.blocked { --ink: #893515; --tint: #ffe3d4; --dot: #bd481c; --edge: #f49670; --surface: var(--peach); color: var(--ink) }
+.done { --ink: #245631; --tint: #e1f3df; --dot: #377645; --edge: #86ba87; --surface: var(--sage) }
+.ready { --ink: #5a369d; --tint: #f1eaff; --dot: #8354bd; --edge: #c9b4ec; --surface: #e3daff }
+.waiting, .draft { --ink: #575371; --tint: #f2f1fa; --dot: #686382; --edge: #d2cfe6; --surface: white }
+.badge svg.lucide { height: 14px; width: 14px; stroke-width: 2 }
+.badge.running svg, .legend .running[aria-pressed=false] svg { fill: currentColor }
+.canvas { position: relative; background: #f1f0ff; min-height: 0; flex: 1; --control-inset: 18px }
+.canvas .react-flow { color-scheme: light }
+.canvas-back {
+  position: absolute; top: var(--control-inset); left: var(--control-inset); z-index: 5;
+  height: 38px; padding: 0 13px; color: #35415e; background: white;
+  font-size: 13px; font-weight: 600; border-radius: 10px;
+  border: 1px solid #d5d2e8; box-shadow: 0 2px 6px #15233e16;
+}
+.canvas-back:hover { background: #eef1ff; border-color: #b9c2ef }
+
+/* The diagram uses solid status fills. Keep the text and icons legible on each surface. */
+.card {
+  position: relative; width: 100%; height: 100%; pointer-events: auto; border-radius: 15px;
+  color: var(--outline); background: var(--surface); border: 2px solid var(--outline);
+  box-shadow: 2px 3px 0 var(--outline);
+}
+.card.dimmed:not(:hover,:focus-within) { opacity: .34; filter: grayscale(1) }
+.card:hover { box-shadow: 3px 4px 0 var(--outline) }
+.card.active { outline: 3px solid #948aff; outline-offset: 4px }
+.card .react-flow__handle { pointer-events: none; opacity: 0; width: 9px; height: 9px }
+.card .react-flow__handle-right { transform: translateY(-50%) }
+.card .react-flow__handle-bottom { transform: translateX(-50%) }
+.choose:hover { color: inherit }
+.choose:focus-visible { outline-color: var(--outline) }
+.card.running:not(.frame) { color: white }
+.card:not(.frame) .choose > .line { height: 37px; flex: none; padding-top: 9px }
+.card:not(.frame) .badge { background: #ffffff70; color: inherit; font-weight: 650 }
+.card.running:not(.frame) .badge { background: #332c94 }
+.card:not(.frame) .choose code, .card:not(.frame) .hint { color: inherit }
+.card.running .meter { --track: #332c94; --progress: #84f0c0; color: white }
+.card.running .meter b { color: white }
+.card.running .meter.stale { --progress: #ffdc98 }
+.card.running:not(.frame) :is(.meter.stale,.hint.stale,.hint.progress-error,.hint.display-error) { color: #ffecbe }
+.card.running progress { height: 8px }
+.choose {
+  flex-direction: column; justify-content: start; align-items: stretch; text-align: left;
+  padding: 0 14px 12px; width: 100%; height: 100%; gap: 8px; border-radius: 12px;
+}
+.card:has(.enter) .choose { height: 83px; padding-bottom: 5px }
+.line { justify-content: space-between }
+.choose code { font-weight: 600; font-size: 13px; letter-spacing: .03em }
+.card strong { font-size: 17px; line-height: 1.42; font-weight: 710 }
+.hint { font-size: 13px; color: #65738b; margin-top: 3px; gap: 6px }
+.hint svg.lucide, .enter svg.lucide { width: 15px; height: 15px }
+
+.branch {
+  display: flex; height: 43px; color: var(--ink); border-top: 1px solid #34477816;
+  background: #ffffff70; border-radius: 0 0 12px 12px; font-size: 13px; white-space: nowrap;
+}
+.card.running:not(.frame) .branch { background: #332c94; color: white }
+.card.running:not(.frame) .expand { border-color: #ffffff40 }
+.branch button { padding: 0 9px; gap: 4px; border-radius: 0 }
+.branch button:first-child { border-bottom-left-radius: inherit }
+.branch button:last-child { border-bottom-right-radius: inherit }
+.branch button:hover { background: var(--tint); color: var(--ink) }
+.expand { border-right: 1px solid #34477816; font-weight: 580 }
+.enter { flex: 1 }
+.enter .blocked { background: var(--tint); color: var(--ink); border-radius: 5px; padding: 1px 4px; font-size: 12px; font-weight: 600 }
+.branch:has(.expand) .enter svg:first-child { display: none }
+.branch:has(.blocked) .enter svg:last-child { display: none }
+.branch:has(.blocked) button { padding-inline: 5px }
+
+/* Expanded frames keep status in the heading, leaving the inner graph neutral. */
+.card.frame {
+  background: #faf9ffcc; border-color: var(--edge); box-shadow: 2px 3px 0 var(--edge); border-radius: 18px;
+  container-type: inline-size; pointer-events: none;
+}
+.frame .choose, .frame .branch { pointer-events: auto; background: var(--tint) }
+.frame:is(.running,.blocked) .badge { background: var(--dot); color: white }
+.frame .branch button:hover { background: #ffffffb3 }
+.frame:has(.enter) .choose {
+  height: 45px; flex-direction: row-reverse; align-items: center; justify-content: space-between;
+  padding: 6px 12px; border-radius: 16px 16px 0 0;
+}
+.frame .line { flex: none; max-width: 55% }
+.frame .line code { display: none }
+.frame .branch { border-radius: 0; height: 34px; border-bottom: 1px solid #34477816 }
+.frame .branch button { flex: 1 }
+@container (min-width: 460px) {
+  .frame:has(.enter) .choose { height: 70px; width: calc(100% - 220px); padding-inline: 20px; border-top-right-radius: 0 }
+  .frame .line code { display: block }
+  .frame .branch {
+    position: absolute; top: 0; right: 0; width: 220px; height: 70px; align-items: center;
+    padding-right: 10px; border-radius: 0 16px 0 0; border: none;
+  }
+  .frame .branch button { height: 38px; flex: auto; border-radius: 7px; border: none }
+  .frame .expand { background: white }
+}
+
+.slim:not(.frame) .choose { gap: 0; padding-bottom: 0 }
+.slim:not(.frame) .choose > .line { height: 46px }
+.slim:not(.frame) strong { display: block; margin-block: auto }
+.slim strong { font-size: 21px }
+.slim code, .slim .badge, .slim .branch { font-size: 16px }
+.slim .badge svg, .slim .branch svg { display: none }
+.slim:is(.running,.blocked) .badge { font-size: 17px }
+.slim:is(.running,.blocked) .badge svg { display: block; width: 20px; height: 20px }
+.slim .branch button { padding: 0 6px }
+.controls {
+  position: absolute; bottom: var(--control-inset); left: var(--control-inset); z-index: 5; padding: 4px; gap: 2px; background: white;
+  border: 1px solid #d5d2e8; box-shadow: 0 2px 6px #21356a0e; border-radius: 10px; color: #465572;
+}
+.controls button { width: 31px; height: 31px }
+.controls button:last-child { margin-left: 5px; border-left: 1px solid var(--line); width: 36px; border-radius: 0 6px 6px 0 }
+.controls span { width: 44px; text-align: center; font-size: 13px }
+.controls button:hover, .pager button:not(:disabled):hover { background: #eef1fb }
+
+.pager { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 450 }
+.pager button { width: 26px; height: 26px }
+.detail { overflow-y: auto; padding: 22px; overflow-wrap: anywhere; color: #393653 }
+.identity { justify-content: space-between }
+.identity code { padding: 2px 7px; background: #f2f1fa; border-radius: 5px; font-weight: 600 }
+h2 { color: var(--outline); font-size: 21px; line-height: 1.45; margin-top: 10px; letter-spacing: -.35px }
+h3 { color: var(--outline); font-size: 14px; margin: 21px 0 9px; font-weight: 620 }
+h3 svg.lucide { color: #625eb3 }
+h3 span { font-size: 12px; color: var(--muted); font-weight: 450 }
+h3 ~ h3 { border-top: 1px solid #e8ecf3; padding-top: 19px }
+.detail p, .warning { white-space: pre-wrap; line-height: 1.78 }
+.warning, .note, .error-banner {
+  color: #a3382e; background: #fff1eb; border: 1px solid #ffc7ac;
+  padding: 12px 14px; margin-top: 16px; font-size: 13px; border-radius: 10px;
+}
+.warning b { margin-bottom: 4px }
+.error-banner { gap: 12px; overflow-wrap: anywhere; white-space: pre-wrap; max-height: 20vh; overflow: auto; flex: none }
+.error-banner button { margin-left: auto; flex: none }
+.note { color: #485299; background: #f0f3ff; border-color: #e2e6f5 }
+.file { display: block; background: #f4f6fb; padding: 6px 10px; border-radius: 6px; margin-top: 4px }
+ul { list-style: none; padding: 0 }
+li { display: flex; gap: 11px; padding: 4px 0; white-space: pre-wrap }
+li::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: #9faecd; margin: 8px 3px 0 5px; flex: none }
+.muted { color: var(--muted); font-size: 13px }
+.task-link {
+  display: flex; text-align: left; width: 100%; border: 1px solid var(--line); gap: 7px;
+  margin-top: 7px; padding: 10px 8px; font-size: 13px; border-radius: 9px;
+}
+.task-link:hover { border-color: #aeb9ee; background: #f8f9ff }
+.task-link code { font-size: 12px; max-width: 25% }
+.task-link span:first-of-type { flex: 1 }
+.task-link .badge { font-size: 11px; padding: 3px 6px }
+.task-link .badge svg, .back { display: none }
+.task-link > svg.lucide { width: 14px; color: #8090ab }
+.primary { background: var(--accent); color: white; width: 100%; padding: 9px; margin-top: 12px; border-radius: 9px; font-weight: 560 }
+.primary:hover { background: #4249c6; color: white }
+.meter { display: block; font-size: 12px; color: #53627c; --progress: var(--accent) }
+.meter b { color: var(--progress) }
+.meter.stale, .hint.progress-error { color: #a25517; --progress: #bc681a }
+.detail .meter { margin: 16px 0; padding: 14px; background: #f5f4ff; border-radius: 9px; font-size: 14px }
+.detail .meter .line span { white-space: normal }
+.meter small { display: block; margin-top: 8px }
+progress { width: 100%; display: block; height: 7px; border: none; appearance: none; background: var(--track, #e5e2f7); border-radius: 5px; overflow: hidden; margin-top: 5px }
+progress::-webkit-progress-bar { background: var(--track, #e5e2f7) }
+progress::-webkit-progress-value { background: var(--progress) }
+progress::-moz-progress-bar { background: var(--progress) }
+.empty { text-align: center; margin: auto; color: var(--muted) }
+.empty svg.lucide { display: block; margin: 0 auto 15px; width: 40px; height: 40px; color: var(--accent) }
+.empty p { margin-top: 12px }
+@media (max-width: 1079px) {
+  .brand small { display: block; margin: 2px 0 0; font-size: 12px }
+  .brand span { font-size: 18px }
+  #root { height: auto; min-height: 100dvh }
+  .workspace { grid-template-columns: 1fr; gap: 16px }
+  section { height: clamp(440px, 64dvh, 620px) }
+  .back { display: inline-flex; margin-top: 24px; color: var(--accent) }
+  .detail { overflow: visible }
+}
+@media (max-width: 849px) {
+  section { height: clamp(565px, 75dvh, 810px) }
+  .readonly { display: none }
+  .legend { gap: 6px 10px }
+  .canvas { --control-inset: 10px }
+}
+@media (max-width: 650px) {
+  :root { --gutter: 13px }
+  header { gap: 12px; flex-wrap: wrap; height: auto; padding-block: 12px }
+  .brand { gap: 8px }
+  .brand img { width: 34px; height: 34px }
+  .switch { order: 2; width: 100% }
+  .project, .project + .switch { width: calc(50% - 6px) }
+  .switch::before { display: none }
+  .switch select { max-width: none; width: 100% }
+  .switch svg { left: 12px }
+  .overview { align-items: stretch; flex-direction: column; gap: 10px; padding: 17px 0 }
+  .description { font-size: 13px }
+  .count svg { width: 24px }
+  .count small { display: inline; margin-left: 8px }
+  .count b { font-size: 15px }
+  .panel-heading { flex-wrap: wrap; padding: 12px 15px }
+  .legend { width: 100% }
+  .detail { padding: 17px }
+  .controls button { height: 26px }
+  .error-banner { align-items: start }
+}

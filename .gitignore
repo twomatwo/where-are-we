@@ -1,0 +1,18 @@
+node_modules/
+/dist/
+/prototype/
+/releases/
+*.tgz
+.DS_Store
+
+# Local workflow history, credentials and caches
+/.agent-flow/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+.npmrc
+.venv/
+__pycache__/

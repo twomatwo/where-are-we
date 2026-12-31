@@ -1,0 +1,4 @@
+interface:
+  display_name: "Where Are We? · 进展如何？"
+  short_description: "See your AI agent’s progress in a live workflow graph"
+  default_prompt: "Use $where-are-we to review the existing workflow and continue the approved work."

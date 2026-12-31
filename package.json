@@ -1,0 +1,68 @@
+{
+  "name": "where-are-we",
+  "version": "1.1.0",
+  "description": "See your AI agent's progress in a live workflow graph.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "where-are-we": "bin/where-are-we.js",
+    "agentflow": "bin/where-are-we.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "skill",
+    "examples",
+    "docs",
+    "CONTRIBUTING.md",
+    "README.zh-CN.md",
+    "python/LICENSE",
+    "python/README.md",
+    "python/pyproject.toml",
+    "python/where_are_we/*.py",
+    "python/agentflow/*.py",
+    "python/examples/*.py",
+    "web/where-are-we.svg"
+  ],
+  "scripts": {
+    "build:node": "tsc -p tsconfig.json",
+    "build:web": "vite build",
+    "build": "npm run build:node && npm run check:web && npm run build:web && node scripts/notices.mjs",
+    "check:web": "tsc -p tsconfig.web.json",
+    "test": "npm run check:tests && node --experimental-eventsource --import tsx --test tests/*.test.ts",
+    "start": "node bin/where-are-we.js serve",
+    "agentflow": "node bin/where-are-we.js",
+    "prepack": "npm run build",
+    "predemo": "npm run build",
+    "demo": "node bin/where-are-we.js demo --port 0",
+    "check:tests": "tsc -p tsconfig.tests.json",
+    "test:interop": "node --import tsx --test tests/sdk.interop.ts",
+    "pack:skill": "npm run build && node scripts/pack-skill.mjs",
+    "where-are-we": "node bin/where-are-we.js"
+  },
+  "dependencies": {
+    "chokidar": "4.0.3",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@dagrejs/dagre": "3.1.5",
+    "@types/jsdom": "21.1.7",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@xyflow/react": "13.1.0",
+    "esbuild": "0.28.2",
+    "jsdom": "26.1.0",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

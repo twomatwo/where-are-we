@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="476" viewBox="0 0 1200 476" lang="zh">
+  <title>进展如何？从检查样本到交付报告</title>
+  <desc>第 21 批正在复核，缺少设备型号，报告仍需等待。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill:#211f42 }
+    .title {font-size:27px;font-weight:750;letter-spacing:-.6px}
+    .small {font-size:21px;font-weight:550}
+    .running {font-size:25px;font-weight:740;fill:white}
+    .mono {font-size:21px;font-family:ui-monospace,monospace;font-weight:bold;fill:white}
+    .feature {font-size:30px;font-weight:760;letter-spacing:-.5px}
+    .body {font-size:22px;fill:#46445e}
+  </style>
+  <defs>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.5" fill="#d8d6ee"/></pattern>
+    <clipPath id="frame"><rect width="1200" height="476" rx="30"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="476" fill="#faf9ff"/>
+    <rect width="1200" height="292" fill="#f1f0ff"/>
+    <rect width="1200" height="292" fill="url(#grid)"/>
+    <g stroke="#353150" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M338 145H379Q396 145 396 128V93Q396 77 412 77H464M396 125V198Q396 214 412 214H464"/>
+      <path d="M772 77H815Q832 77 832 94V198Q832 214 815 214H772M832 145H894"/>
+      <path d="m451 67 13 10-13 10m0 117 13 10-13 10M880 134l14 11-14 11"/>
+    </g>
+    <g transform="translate(22 61) rotate(-10 54 54) scale(1.15)" fill="none">
+  <!-- A curious question mark with a status light for a dot. -->
+  <g stroke="#171736" stroke-width="4" stroke-linejoin="round">
+    <path fill="#19193c" d="M10 31C11 13 24 6 44 6c23 0 36 10 36 28 0 23-26 21-27 32l-25 1C26 48 49 46 49 37L16 41Z"/>
+    <path fill="#6961ff" d="M9 29C10 12 25 3 46 3c23 0 35 11 35 27 0 22-25 21-27 33H28c-1-17 22-21 22-29L17 37c-5 0-8-3-8-8Z"/>
+    <path fill="#171736" d="M24 32c0-12 7-19 20-19h7c11 0 17 6 17 15 0 11-9 17-22 17H35c-7 0-11-5-11-13Z"/>
+    <rect x="26" y="71" width="29" height="22" rx="11" fill="#171736"/>
+    <rect x="28" y="69" width="29" height="21" rx="10.5" fill="#58e5b6"/>
+  </g>
+  <g fill="white" transform="matrix(1 0 -.12 1 4 0)">
+    <ellipse cx="36" cy="29" rx="9.1" ry="12.5"/>
+    <ellipse cx="56" cy="29" rx="9.1" ry="12.5"/>
+  </g>
+  <g fill="#171736">
+    <ellipse cx="40" cy="30" rx="4.3" ry="7"/>
+    <ellipse cx="60" cy="30" rx="4.3" ry="7"/>
+  </g>
+  <path d="m81 54 9 2m-16 5 6 7" stroke="#ff7951" stroke-width="5" stroke-linecap="round"/>
+</g>
+    <g transform="translate(128 94)">
+    <rect width="216" height="101" x="4" y="5" rx="19" fill="#211f42"/>
+    <rect width="216" height="101" rx="19" fill="#92ebc8" stroke="#211f42" stroke-width="3"/>
+    
+      <path d="m22 34 7 8 14-17" fill="none" stroke="#211f42" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="57" y="44" class="title">输入已核对</text>
+      <text x="22" y="77" class="small">共 20,000 条样本</text>
+  </g>
+    <g transform="translate(474 28)">
+    <rect width="300" height="97" x="4" y="5" rx="19" fill="#211f42"/>
+    <rect width="300" height="97" rx="19" fill="#5651d9" stroke="#211f42" stroke-width="3"/>
+    
+      <text x="20" y="40" class="running">分批复核</text>
+      <text x="185" y="40" class="mono">21 / 40</text>
+      <rect x="21" y="61" width="258" height="14" rx="7" fill="#332c94"/>
+      <rect x="21" y="61" width="135" height="14" rx="7" fill="#84f0c0"/>
+  </g>
+    <g transform="translate(474 163)">
+    <rect width="300" height="99" x="4" y="5" rx="19" fill="#211f42"/>
+    <rect width="300" height="99" rx="19" fill="#ffbc9c" stroke="#211f42" stroke-width="3"/>
+    
+      <circle cx="34" cy="34" r="13" fill="#211f42"/><path d="M34 26v9m0 6v.1" stroke="#ffbc9c" stroke-width="4" stroke-linecap="round"/>
+      <text x="61" y="44" class="title">采集说明受阻</text>
+      <text x="21" y="78" class="small">还缺一个设备型号</text>
+  </g>
+    <g transform="translate(906 94)">
+    <rect width="244" height="101" x="4" y="5" rx="19" fill="#211f42"/>
+    <rect width="244" height="101" rx="19" fill="white" stroke="#211f42" stroke-width="3"/>
+    
+      <circle cx="35" cy="34" r="13" fill="none" stroke="#211f42" stroke-width="3"/>
+      <path d="M35 26v9l6 3" stroke="#211f42" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="61" y="44" class="title">汇总报告</text>
+      <text x="22" y="77" class="small">等待两个分支完成</text>
+  </g>
+    <path d="M0 292H1200M400 319v128M800 319v128" stroke="#d5d3e9" stroke-width="2"/>
+    <g transform="translate(36 323)">
+       <g fill="none" stroke="#211f42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path fill="#b6a9ff" d="M2 20 47 3 34 47 23 31 14 40 15 26Z"/><path d="m15 26 32-23-24 28-9 9" fill="none"/></g>
+       <text x="66" y="36" class="feature">轻量</text>
+       <text x="1" y="83" class="body">一份 Markdown 就能起步</text>
+       <text x="1" y="115" class="body">本地运行，无需数据库</text>
+    </g>
+<g transform="translate(436 323)">
+       <g fill="none" stroke="#211f42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="47" height="35" rx="7" fill="#77e3ba"/><path d="m10 18 7 6-7 6m14 1h11" fill="none"/></g>
+       <text x="66" y="36" class="feature">非侵入</text>
+       <text x="1" y="83" class="body">只加一个 Skill，Agent 照常工作</text>
+       <text x="1" y="115" class="body">关掉看板，任务照常跑</text>
+    </g>
+<g transform="translate(836 323)">
+       <g fill="none" stroke="#211f42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h42M3 25h42M3 39h42"/><g fill="#ffad69"><circle cx="15" cy="11" r="6"/><circle cx="35" cy="25" r="6"/><circle cx="19" cy="39" r="6"/></g></g>
+       <text x="66" y="36" class="feature">易改装</text>
+       <text x="1" y="83" class="body">读现有日志，写一份 JSON</text>
+       <text x="1" y="115" class="body">按需加曲线、表格和图片</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+.hint.card-info { color: var(--ink) }
+.hint.card-info.stale, .hint.display-error, .widget .display-error, .display.stale h3 span { color: #a25517 }
+.display { --chart: var(--accent); font-size: 13px }
+.display.stale { --chart: #ad651d }
+.display h3 { margin: 17px 0 2px }
+.display h3 span { margin-left: auto; font-weight: 550 }
+.display time, .widget small { color: var(--muted); font-size: 12px; font-weight: 450 }
+.widget-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
+.widget { flex: 1 1 100%; background: #f5f4ff; border-radius: 9px; padding: 10px 12px; min-width: 0 }
+.widget[data-widget="metric"] { flex-basis: calc(50% - 4px) }
+.widget-label, .trend > .line:first-child span { font-size: 12px; font-weight: 550; color: #585476 }
+.widget-label { margin-bottom: 3px }
+.widget .metric-value, .trend b { font-size: 18px; font-weight: 655; line-height: 1.4; color: var(--outline) }
+.metric-value small { margin-left: 5px }
+.detail .display .meter { margin: 0; padding: 0; background: none; --progress: var(--chart); color: var(--outline) }
+.widget progress { height: 8px; margin: 7px 0 3px }
+.widget img { display: block; width: 100%; max-height: 260px; object-fit: contain; border-radius: 5px; margin-top: 7px }
+.trend { color: #585476; font-size: 12px; font-variant-numeric: tabular-nums }
+.trend-head, .trend-summary { flex-wrap: wrap; gap: 4px 10px }
+.trend-head span:last-child { margin-left: auto }
+.trend-body { display: grid; grid-template-columns: max-content minmax(0,1fr); column-gap: 8px; margin: 18px 12px 50px 0 }
+.trend-y { display: grid; position: relative; text-align: right }
+.trend-y span { grid-area: 1/1; position: relative; align-self: start; transform: translateY(-50%); white-space: nowrap }
+.trend-plot { position: relative; cursor: crosshair; height: 108px; touch-action: pan-y; border-left: 1px solid #c7d1e3; border-bottom: 1px solid #c7d1e3 }
+.trend-plot:focus-visible { outline: 2px solid #9badfb; outline-offset: 5px }
+.trend-plot svg { color: var(--chart); width: 100%; display: block; height: 100%; overflow: visible }
+.trend-point { position: absolute; transform: translate(-50%,-50%); width: 9px; height: 9px; background: var(--chart); border: 1.5px solid white }
+.trend-tick { white-space: nowrap; position: absolute; top: calc(100% + 3px); transform: translateX(-50%) }
+.trend-axis { position: absolute; top: calc(100% + 21px); text-align: center; width: 100%; left: 0; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.trend-summary { display: flex; justify-content: space-between; border-top: 1px solid #e0e6f0; padding-top: 6px }
+.trend-limit { color: #a2461e }
+.trend-limit::before { content: ""; display: inline-block; width: 13px; margin: 0 4px 3px 0; border-top: 2px dashed #ba532d }
+.widget-scroll { max-height: 200px; overflow: auto; margin-top: 6px }
+.widget table { width: 100%; border-spacing: 0; text-align: left; font-size: 12px; overflow-wrap: normal }
+.widget th, .widget td { padding: 5px 8px; min-width: 5em; max-width: 14em; overflow-wrap: anywhere }
+.widget th { position: sticky; top: 0; background: #e9eef7; font-weight: 580 }
+.widget td { border-bottom: 1px solid #e0e5f0; background: white; white-space: pre-wrap }
