@@ -2,7 +2,7 @@
 <h1 align="center">Where Are We?</h1>
 
 <p align="center"><strong>A live progress map for your AI agent.</strong></p>
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="#everyday-prompts">Everyday prompts</a> · <a href="#install-the-skill">Install</a> · <a href="#watch-the-demo">Demo</a> · <a href="docs/guide.md">User guide</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="#everyday-prompts">Everyday prompts</a> · <a href="#install-the-skill">Install</a> · <a href="#watch-the-demo">Demo</a> · <a href="#faq">FAQ</a> · <a href="docs/guide.md">User guide</a></p>
 
 > **9:00**　*To your agent*　“Check all 40 batches. Take your time. I’m getting coffee.”  
 > **9:01**　“Where are we?”  
@@ -55,5 +55,15 @@ The memory check needs a second GPU, but latency sampling is still running. **Ex
 ![Expand the latency branch, select S02, open the four-step subflow to check live progress, then return to see why T03 is blocked.](docs/assets/subflow-en.gif)
 
 Run `npm ci` and `npm run demo -- --lang en` from the source directory. Open the local URL for the 36-second review loop. Switch to **Lab → Inference latency** to try the subflow. No agent or API key needed.
+
+## FAQ
+
+**How does the dashboard stay up to date?**
+
+The dashboard watches your local workflow files. Your agent uses the CLI to mark tasks as running, blocked or done. Your [scripts can report progress automatically](docs/guide.md#show-real-progress), so bars and charts update without the agent checking in after every batch.
+
+**Why can’t I edit the graph on the dashboard?**
+
+Why bother dragging boxes around? Just tell your agent, “Run the iOS and Android tests in parallel. Only package the apps once both pass.” The dashboard is read-only. When your agent edits `workflow.md`, the graph updates.
 
 [User guide and CLI](docs/guide.md) · [Python and JSON](docs/guide.md#show-real-progress) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)

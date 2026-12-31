@@ -2,7 +2,7 @@
 <h1 align="center">进展如何？ · Where Are We?</h1>
 
 <p align="center"><strong>一张实时流程图，看懂 AI 的工作进展。</strong></p>
-<p align="center"><a href="README.md">English</a> · <a href="#日常用法">日常用法</a> · <a href="#安装-skill">安装 Skill</a> · <a href="#看板演示">看演示</a> · <a href="docs/guide.zh-CN.md">使用指南</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="#日常用法">日常用法</a> · <a href="#安装-skill">安装 Skill</a> · <a href="#看板演示">看演示</a> · <a href="#常见问题">常见问题</a> · <a href="docs/guide.zh-CN.md">使用指南</a></p>
 
 > **09:00**　*对 Agent*　「帮我查一下这 40 批数据。慢慢来，我去接杯咖啡。」  
 > **09:01**　「进展如何？」  
@@ -55,5 +55,15 @@ https://github.com/twomatwo/where-are-we/releases/download/v1.1.0/where-are-we-s
 ![展开延迟采样，选中 S02，进入四步子流程查看实时进度，再返回主图查看 T03 的阻塞原因。](docs/assets/subflow.gif)
 
 在源码根目录运行 `npm ci` 和 `npm run demo`，打开本机地址。默认播放 36 秒的数据复核演示，切到「实验室 → 推理延迟实验」就能试试子流程。无需 Agent 或 API Key。
+
+## 常见问题
+
+**看板靠什么实时更新？**
+
+看板监听本地文件的变化，自动更新画面。**任务状态**由 Agent 通过命令行标记，比如开始、受阻或完成。**进度条和曲线**可以跟着[脚本自动上报的数据](docs/display.md)更新，不用 Agent 每跑完一批就回来报个数。
+
+**为什么不能直接在看板上改流程图？**
+
+都有 Agent 了，何必自己拖框连线？直接跟它说「把 iOS 和 Android 的测试改成并行，两边都通过后再打包。」看板是只读的，Agent 改好 `workflow.md`，图就跟着变了。
 
 [使用指南与命令行](docs/guide.zh-CN.md) · [Python SDK](python/README.md) · [设计与架构](docs/design.md) · [参与贡献](CONTRIBUTING.md) · [MIT](LICENSE)
