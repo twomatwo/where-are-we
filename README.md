@@ -42,7 +42,7 @@ https://github.com/twomatwo/where-are-we/releases/download/v1.1.0/where-are-we-s
 
 ## Watch the demo
 
-[Try the batch review](https://twomatwo.github.io/where-are-we/?flow=survey#R02) · [Explore the nested workflow](https://twomatwo.github.io/where-are-we/?flow=latency#T02/S02) — Both replay simulated data in your browser. No installation needed.
+[Try the interactive experiment](https://twomatwo.github.io/where-are-we/) — Follow a simulated run from setup to the final report. Pause, explore a subflow or replay it anytime. No installation needed.
 
 ### All 40 batches are done. Where’s the report?
 

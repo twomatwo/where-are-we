@@ -10,22 +10,39 @@ for (const lang of ['en', 'zh']) {
     assert.ok(url.startsWith('./'), 'Asset paths must work under a repository subdirectory')
     assert.ok(read(url).length)
   }
-  const raw = read('demo-' + lang + '.json')
+  const raw = read('experiment-' + lang + '.json')
   if (lang === 'en') assert.doesNotMatch(raw, /\p{Script=Han}/u)
-  const { survey, latency } = JSON.parse(raw)
-  assert.equal(survey.length, 36)
-  assert.equal(survey[9].tasks[2].status, 'blocked')
-  const bar = survey[28].tasks[1].display.widgets[0]
-  assert.equal(bar.current, bar.total)
-  assert.equal(survey[28].tasks[3].status, 'waiting')
-  assert.equal(survey[30].tasks[3].status, 'ready')
-  assert.equal(latency.length, 90)
-  latency.forEach((flow, i) => {
-    assert.equal(flow.tasks[2].status, 'blocked')
-    const child = flow.tasks[1].child
-    assert.equal(child.path, 'latency/flows/sampling')
-    assert.equal(child.tasks[1].progress.current, 1000 + i * 100)
-  })
+  const frames = JSON.parse(raw)
+  assert.equal(frames[0].focus, 'T01')
+  assert.equal(frames[0].flow.done, 0)
+  const history = new Map()
+  let parallel = false
+  for (const { flow, focus } of frames) {
+    const [, sampling, memory, analysis, report] = flow.tasks
+    assert.equal(sampling.child.path, 'latency/flows/sampling')
+    const [, single, batch] = sampling.child.tasks
+    if ([single, batch, memory].every(task => task.status === 'running')) parallel = true
+    if (sampling.status !== 'done' || memory.status !== 'done') assert.equal(analysis.status, 'waiting')
+    if (analysis.status !== 'done') assert.equal(report.status, 'waiting')
+    const selected = focus.split('/').reduce((node, id) =>
+      (node.child ?? node).tasks.find(task => task.id === id), flow)
+    assert.ok(['running', 'blocked', 'done'].includes(selected.status))
+    for (const task of [...flow.tasks, ...sampling.child.tasks]) {
+      if (task.child) continue
+      const states = history.get(task.id) ?? new Set()
+      states.add(task.status)
+      history.set(task.id, states)
+      assert.equal(task.displayError, undefined)
+      if (task.status === 'running') assert.equal(task.display.widgets[0].type, 'progress')
+    }
+  }
+  assert.ok(parallel)
+  assert.deepEqual([...history.get('T03')], ['waiting', 'blocked', 'running', 'done'])
+  assert.equal(history.size, 8)
+  for (const [id, states] of history) assert.ok(states.has('running') && states.has('done'), id)
+  assert.equal(frames.at(-1).focus, 'T05')
+  assert.equal(frames.at(-1).flow.done, 5)
+  assert.equal(frames.at(-1).flow.phase, 'archived')
 }
 for (const asset of readdirSync('site-dist/assets').filter(name => name.endsWith('.js'))) {
   assert.doesNotMatch(read('assets/' + asset), /EventSource|\/api\/snapshot|\/api\/projects/)

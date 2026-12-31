@@ -42,7 +42,7 @@ https://github.com/twomatwo/where-are-we/releases/download/v1.1.0/where-are-we-s
 
 ## 看板演示
 
-[试试数据复核](https://twomatwo.github.io/where-are-we/zh.html?flow=survey#R02) · [打开嵌套实验](https://twomatwo.github.io/where-are-we/zh.html?flow=latency#T02/S02)　模拟数据在浏览器里回放，无需安装。
+[在线体验嵌套实验](https://twomatwo.github.io/where-are-we/zh.html)　从搭建环境到交付报告，看看两条分支如何并行推进。随时暂停、进入子流程或重放。使用模拟数据，无需安装。
 
 ### 40 批都查完了，报告怎么还没写？
 

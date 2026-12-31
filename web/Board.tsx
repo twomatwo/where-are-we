@@ -61,7 +61,10 @@ function remember(scope: string, task: string, expanded: string[]) {
   try { localStorage.setItem(scope, JSON.stringify({ task, expanded })) } catch { /* Private browsing. */ }
 }
 
-export function Board({ root, project, address }: { root: Flow; project: string; address: ReturnType<typeof useRoute> }) {
+export function Board({ root, project, address, presentation }: {
+  root: Flow; project: string; address: ReturnType<typeof useRoute>
+  presentation?: { focus: string; expanded: string[] }
+}) {
   const { path, task, navigate } = address
   const trail = ancestors(root, path)
   const flow = trail.at(-1)!
@@ -69,12 +72,14 @@ export function Board({ root, project, address }: { root: Flow; project: string;
   const { tasks } = flow
   const scope = scopeKey(project, flow.path)
   const [saved] = useState(() => recall(scope))
-  const [open, setOpen] = useState(saved.expanded)
+  const [open, setOpen] = useState(presentation?.expanded ?? saved.expanded)
   const [highlight, setHighlight] = useState<Status>()
   useEffect(() => {
     if (highlight && !tasks.some(t => matchesStatus(t, highlight))) setHighlight(undefined)
   }, [tasks, highlight])
-  const [id, nested] = (task || saved.task).split('/')
+  // A manual selection in the URL takes precedence over the demo's moving focus.
+  const follow = presentation && !task
+  const [id, nested] = (task || presentation?.focus || saved.task).split('/')
   const parent = tasks.find(t => t.id === id)
   const childTask = parent?.child?.tasks.find(t => t.id === nested)
   const selected = childTask || parent
@@ -88,21 +93,22 @@ export function Board({ root, project, address }: { root: Flow; project: string;
   // Normalize the selection before the next input can navigate to a different flow.
   useLayoutEffect(() => {
     document.title = flow.title + ' · ' + brand
-    if (path !== flow.path || task !== selection || address.project !== project) {
+    if (!follow && (path !== flow.path || task !== selection || address.project !== project)) {
       navigate(flow.path, selection, true, project)
     }
-  }, [flow.path, flow.title, path, selection, task, project, address.project])
+  }, [flow.path, flow.title, path, selection, task, project, address.project, follow])
   useEffect(() => {
     if (prefix && !open.includes(id)) setOpen([...open, id])
     remember(scope, selection, expanded)
   }, [scope, selection, open, prefix])
 
   function select(next: string) {
-    if (next !== selection) navigate(flow.path, next)
+    if (follow || next !== selection) navigate(flow.path, next)
     if (window.innerWidth < 1080) document.querySelector('aside')?.scrollIntoView?.()
   }
   function toggle(owner: string) {
     if (prefix === owner + '/') navigate(flow.path, owner)
+    else if (follow) navigate(flow.path, selection)
     setOpen(expanded.includes(owner) ? expanded.filter(t => t !== owner) : [...expanded, owner])
   }
   function enter(child: Flow, next?: string) {

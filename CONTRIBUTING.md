@@ -21,4 +21,4 @@ If you find a security issue, please use GitHub's private vulnerability reportin
 
 ## Interactive demo
 
-Run `npm run build:site` and `node scripts/check-site.mjs`, then preview with `python3 -m http.server 8080 --bind 127.0.0.1 --directory site-dist`. Open `/` for English or `/zh.html` for Chinese. Check the timeline, blocker shortcut and subflow navigation. The build replays the two examples in temporary directories and exports static snapshots. Only `site-dist/` goes to GitHub Pages after verification on the main branch.
+Run `npm run build:site` and `node scripts/check-site.mjs`, then preview with `python3 -m http.server 8080 --bind 127.0.0.1 --directory site-dist`. Open `/` for English or `/zh.html` for Chinese. Check pause, replay, subflow navigation and the transition from blocked to running. The build simulates the latency experiment in a temporary directory and exports static snapshots. Only `site-dist/` goes to GitHub Pages after verification on the main branch.
