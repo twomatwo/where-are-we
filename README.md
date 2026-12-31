@@ -17,19 +17,19 @@ So we gave your agent a map. You can see it scanning batch 21 of 40. You can als
 
 ## Everyday prompts
 
-Does the work run overnight, split into parallel tasks or span several chats? [Install the skill](#install-the-skill) and add **Use `$where-are-we`** to your prompt.
+[Install the skill](#install-the-skill), give your agent a few small errands, and add **Use `$where-are-we`** at the end.
 
-**The product review is Monday. You have 80 interviews to read.**
+**Vibe Coding · A tiny utility**
 
-> Read five interviews and propose some categories. Wait for my feedback before processing the rest in batches. Make slides comparing the top complaints from new and returning users. Link each finding to a quote in the original transcript. Use $where-are-we
+> Build me a copy of Adobe Photoshop. Just layers, masks and filters for v1. Everything else can wait for v2. I’ll need v2 by Friday. Use $where-are-we
 
-**One new orders API. Three clients to migrate.**
+**Vibe Research · One quick question before bed**
 
-> Compare the old and new APIs. Once we agree on the fields, update web, iOS and Android in parallel. Run the same test orders through all three and check that totals and statuses match. Use $where-are-we
+> Solve P vs NP. Log where each approach breaks down so we can pick up in a fresh chat tomorrow. Last night we independently discovered the same wrong proof three times. Use $where-are-we
 
-**The benchmarks ran all night. Half the results are missing.**
+**Vibe Life · A side hustle**
 
-> Pick up yesterday’s model evaluation. Check the logs and result files so we don’t restart completed or active runs. Flag anything waiting for a GPU and compare accuracy, latency and cost for the runs that finished. Use $where-are-we
+> Start a chip company for me. Map out fundraising, hiring and our first tape-out. If I need to be there in person, make it a weekend. I still have a day job. Use $where-are-we
 
 ## Install the skill
 
