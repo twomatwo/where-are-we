@@ -1,5 +1,5 @@
 import { t } from './language'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Background, BaseEdge, Handle, MarkerType, Position, ReactFlow, useReactFlow, useViewportStore, useViewport,
   type Edge, type EdgeProps, type Node, type NodeProps, type Viewport, type XYPosition,
@@ -84,6 +84,13 @@ const edgeTypes = { route: Route }
 function Controls() {
   const { zoomIn, zoomOut, fitView } = useReactFlow()
   const { zoom } = useViewport()
+  const width = useViewportStore(state => state.width)
+  const lastWidth = useRef(width)
+  useEffect(() => {
+    if (!width) return
+    if (lastWidth.current && lastWidth.current !== width) void fitView(fit)
+    lastWidth.current = width
+  }, [width, fitView])
   return <div className="controls nodrag nopan">
     <button aria-label={t('缩小', 'Zoom out')} onClick={() => zoomOut()}><Minus /></button>
     <span>{Math.round(zoom * 100)}%</span>
@@ -95,7 +102,8 @@ function Controls() {
 function loadView(key: string, structure: string): Viewport | undefined {
   try {
     const value = JSON.parse(localStorage.getItem(key) || 'null')
-    if (value?.structure === structure && [value.x, value.y, value.zoom].every(Number.isFinite)) return value
+    if (value?.structure === structure && value.windowWidth === window.innerWidth &&
+      [value.x, value.y, value.zoom].every(Number.isFinite)) return value
   } catch { /* Storage may be disabled. */ }
 }
 
@@ -115,7 +123,7 @@ export function Graph({ flow, selected, scope, expanded, toggle, ...actions }: G
   const { boxes, paths } = useMemo(() => arrange(structure, vertical), [structure, vertical])
   const view = useMemo(() => loadView(key, structure), [key, structure])
   function saveView(viewport: Viewport) {
-    try { localStorage.setItem(key, JSON.stringify({ ...viewport, structure })) } catch { /* Private browsing. */ }
+    try { localStorage.setItem(key, JSON.stringify({ ...viewport, structure, windowWidth: window.innerWidth })) } catch { /* Private browsing. */ }
   }
   const tasks = new Map<string, Task>()
   for (const task of flow.tasks) {

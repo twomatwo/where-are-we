@@ -16,3 +16,5 @@ node_modules/
 .npmrc
 .venv/
 __pycache__/
+
+/site-dist/

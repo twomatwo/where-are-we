@@ -1,0 +1,59 @@
+header { justify-content: space-between }
+.brand b { font-size: 12px; background: #e9e7ff; color: #423bad; padding: 5px 8px; border-radius: 6px }
+.cases, .links, .links a, .player, .transport, .moments { display: flex; align-items: center }
+.cases { padding: 4px; gap: 4px; border-radius: 12px; background: #f1f0fa }
+.cases button { font-weight: 600; padding: 6px 14px; color: #56526f; white-space: nowrap }
+.cases button:hover { background: #e1defa }
+.cases [aria-pressed=true], .cases [aria-pressed=true]:hover { background: var(--accent); color: white }
+.links { gap: 18px; font-size: 14px }
+.links a { gap: 5px; color: var(--outline); text-decoration: none; font-weight: 600 }
+.links a:hover { color: var(--accent); text-decoration: underline }
+.links a:last-child { border: 1px solid #dbd8ea; padding: 5px 10px; border-radius: 9px }
+.player {
+  background: var(--outline); color: white; gap: 32px; flex: none;
+  padding: 10px var(--gutter); justify-content: space-between; font-size: 13px;
+}
+.transport { flex: 1; gap: 12px; min-width: 0 }
+.transport button { width: 32px; height: 32px; border-radius: 50%; flex: none }
+.transport button:hover, .moments button:hover { color: white; background: #57537a }
+.transport .play { background: #92ebc8; color: var(--outline) }
+.transport .play:hover { background: #cbffe9; color: var(--outline) }
+.play svg { fill: currentColor; width: 15px }
+.transport span { white-space: nowrap; font: 600 13px ui-monospace, monospace }
+.transport input {
+  appearance: none; flex: 1; min-width: 30px; margin: 0 4px; cursor: pointer;
+  height: 6px; border-radius: 5px; background: linear-gradient(#92ebc8, #92ebc8) no-repeat #575477;
+  border-block: 12px solid transparent; background-clip: padding-box; background-origin: padding-box;
+  box-sizing: content-box;
+}
+.transport input::-webkit-slider-thumb {
+  appearance: none; width: 15px; height: 15px; border-radius: 50%; background: white;
+}
+.transport input::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; border: 0; background: white }
+.moments { gap: 9px }
+.moments button { background: #39365d; border: 1px solid #555178; padding: 5px 11px; font-weight: 550 }
+.overview { padding-block: 17px }
+@media (max-width: 930px) {
+  header { height: auto; padding-block: 10px; flex-wrap: wrap; gap: 10px }
+  .cases { order: 3; width: 100% }
+  .cases button { flex: 1; padding-inline: 4px }
+  .player { gap: 14px }
+  .transport { gap: 5px }
+}
+@media (max-width: 650px) {
+  .brand span { font-size: 16px }
+  .brand b { font-size: 11px; padding: 4px }
+  .links { gap: 12px; font-size: 13px }
+  .links svg.lucide { display: none }
+  .links a:last-child { padding: 4px 7px }
+  .player { flex-wrap: wrap; gap: 7px }
+  .transport, .moments { flex: 1 0 100% }
+  .transport input { margin-inline: 9px }
+  .moments button { flex: 1; padding: 3px 0 }
+  .overview { padding-block: 12px; gap: 6px }
+}
+@media (max-width: 360px) {
+  .brand img { width: 26px; height: 26px }
+  .brand { gap: 4px }
+  .links { gap: 6px }
+}

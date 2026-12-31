@@ -32,3 +32,27 @@ jobs:
       - run: node scripts/pack-skill.mjs
       - run: node scripts/check-skill.mjs
       - run: npm pack --ignore-scripts --dry-run
+      - name: Build and check the interactive demo
+        if: matrix.node == '24'
+        run: npm run build:site && node scripts/check-site.mjs
+      - uses: actions/upload-pages-artifact@v4
+        if: matrix.node == '24' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'twomatwo/where-are-we'
+        with:
+          path: site-dist
+  pages:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'twomatwo/where-are-we'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

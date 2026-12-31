@@ -2,7 +2,7 @@
 <h1 align="center">Where Are We?</h1>
 
 <p align="center"><strong>A live progress map for your AI agent.</strong></p>
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="#everyday-prompts">Everyday prompts</a> · <a href="#install-the-skill">Install</a> · <a href="#watch-the-demo">Demo</a> · <a href="#faq">FAQ</a> · <a href="docs/guide.md">User guide</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong><a href="https://twomatwo.github.io/where-are-we/">Try it live ↗</a></strong> · <a href="#everyday-prompts">Everyday prompts</a> · <a href="#install-the-skill">Install</a> · <a href="#watch-the-demo">Demo</a> · <a href="#faq">FAQ</a> · <a href="docs/guide.md">User guide</a></p>
 
 > **9:00**　*To your agent*　“Check all 40 batches. Take your time. I’m getting coffee.”  
 > **9:01**　“Where are we?”  
@@ -41,6 +41,8 @@ https://github.com/twomatwo/where-are-we/releases/download/v1.1.0/where-are-we-s
 ```
 
 ## Watch the demo
+
+[Try the batch review](https://twomatwo.github.io/where-are-we/?flow=survey#R02) · [Explore the nested workflow](https://twomatwo.github.io/where-are-we/?flow=latency#T02/S02) — Both replay simulated data in your browser. No installation needed.
 
 ### All 40 batches are done. Where’s the report?
 

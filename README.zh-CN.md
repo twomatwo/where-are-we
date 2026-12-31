@@ -2,7 +2,7 @@
 <h1 align="center">进展如何？ · Where Are We?</h1>
 
 <p align="center"><strong>一张实时流程图，看懂 AI 的工作进展。</strong></p>
-<p align="center"><a href="README.md">English</a> · <a href="#日常用法">日常用法</a> · <a href="#安装-skill">安装 Skill</a> · <a href="#看板演示">看演示</a> · <a href="#常见问题">常见问题</a> · <a href="docs/guide.zh-CN.md">使用指南</a></p>
+<p align="center"><a href="README.md">English</a> · <strong><a href="https://twomatwo.github.io/where-are-we/zh.html">在线体验 ↗</a></strong> · <a href="#日常用法">日常用法</a> · <a href="#安装-skill">安装 Skill</a> · <a href="#看板演示">看演示</a> · <a href="#常见问题">常见问题</a> · <a href="docs/guide.zh-CN.md">使用指南</a></p>
 
 > **09:00**　*对 Agent*　「帮我查一下这 40 批数据。慢慢来，我去接杯咖啡。」  
 > **09:01**　「进展如何？」  
@@ -41,6 +41,8 @@ https://github.com/twomatwo/where-are-we/releases/download/v1.1.0/where-are-we-s
 ```
 
 ## 看板演示
+
+[试试数据复核](https://twomatwo.github.io/where-are-we/zh.html?flow=survey#R02) · [打开嵌套实验](https://twomatwo.github.io/where-are-we/zh.html?flow=latency#T02/S02)　模拟数据在浏览器里回放，无需安装。
 
 ### 40 批都查完了，报告怎么还没写？
 

@@ -4,5 +4,5 @@
     "module": "ESNext", "moduleResolution": "Bundler", "jsx": "react-jsx",
     "strict": true, "skipLibCheck": true, "noEmit": true, "types": ["vite/client"]
   },
-  "include": ["web", "src/types.ts"]
+  "include": ["site", "web", "src/types.ts"]
 }

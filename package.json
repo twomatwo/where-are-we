@@ -31,6 +31,7 @@
   "scripts": {
     "build:node": "tsc -p tsconfig.json",
     "build:web": "vite build",
+    "build:site": "npm run build:node && npm run check:web && node scripts/notices.mjs && node scripts/build-site.mjs",
     "build": "npm run build:node && npm run check:web && npm run build:web && node scripts/notices.mjs",
     "check:web": "tsc -p tsconfig.web.json",
     "test": "npm run check:tests && node --experimental-eventsource --import tsx --test tests/*.test.ts",

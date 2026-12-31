@@ -18,3 +18,7 @@ For changes to the CLI, sample projects or dashboard, check the data review and 
 - Include the problem, steps to reproduce, and checks you ran in your pull request. Include a screenshot for visible changes.
 
 If you find a security issue, please use GitHub's private vulnerability reporting option when available. Keep sensitive details out of public issues.
+
+## Interactive demo
+
+Run `npm run build:site` and `node scripts/check-site.mjs`, then preview with `python3 -m http.server 8080 --bind 127.0.0.1 --directory site-dist`. Open `/` for English or `/zh.html` for Chinese. Check the timeline, blocker shortcut and subflow navigation. The build replays the two examples in temporary directories and exports static snapshots. Only `site-dist/` goes to GitHub Pages after verification on the main branch.
