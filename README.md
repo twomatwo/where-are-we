@@ -2,7 +2,7 @@
 <h1 align="center">Where Are We?</h1>
 
 <p align="center"><strong>A live progress map for your AI agent.</strong></p>
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong><a href="https://twomatwo.github.io/where-are-we/">Try it live ↗</a></strong> · <a href="#everyday-prompts">Everyday prompts</a> · <a href="#install-the-skill">Install</a> · <a href="#watch-the-demo">Demo</a> · <a href="#faq">FAQ</a> · <a href="docs/guide.md">User guide</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong><a href="https://twomatwo.github.io/where-are-we/">Try it live ↗</a></strong> · <a href="#install-the-skill">Install</a> · <a href="docs/guide.md">User guide</a></p>
 
 > **9:00**　*To your agent*　“Check all 40 batches. Take your time. I’m getting coffee.”  
 > **9:01**　“Where are we?”  
