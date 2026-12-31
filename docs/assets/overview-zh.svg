@@ -86,7 +86,7 @@
 <g transform="translate(436 323)">
        <g fill="none" stroke="#211f42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="47" height="35" rx="7" fill="#77e3ba"/><path d="m10 18 7 6-7 6m14 1h11" fill="none"/></g>
        <text x="66" y="36" class="feature">非侵入</text>
-       <text x="1" y="83" class="body">只加一个 Skill，Agent 照常工作</text>
+       <text x="1" y="83" class="body">只加一个 Skill。Agent 照常工作</text>
        <text x="1" y="115" class="body">关掉看板，任务照常跑</text>
     </g>
 <g transform="translate(836 323)">

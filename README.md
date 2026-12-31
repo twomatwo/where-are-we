@@ -17,29 +17,28 @@ So we gave your agent a map. You can see it scanning batch 21 of 40. You can als
 
 ## Everyday prompts
 
-Once you’ve [installed the skill](#install-the-skill), ask Codex as usual. Just add **Use `$where-are-we`** at the end.
+Does the work run overnight, split into parallel tasks or span several chats? [Install the skill](#install-the-skill) and add **Use `$where-are-we`** to your prompt.
 
-**It’s Friday. Finance wants your receipts. Again.**
+**The product review is Monday. You have 80 interviews to read.**
 
-> Match receipts to my card statement. Group expenses by trip and flag missing receipts. Use $where-are-we
+> Read five interviews and propose some categories. Wait for my feedback before processing the rest in batches. Make slides comparing the top complaints from new and returning users. Link each finding to a quote in the original transcript. Use $where-are-we
 
-**One little button. A few more tests.**
+**One new orders API. Three clients to migrate.**
 
-> Add CSV export for filtered orders. Test non-English text and empty results. Use $where-are-we
+> Compare the old and new APIs. Once we agree on the fields, update web, iOS and Android in parallel. Run the same test orders through all three and check that totals and statuses match. Use $where-are-we
 
-**Yesterday’s chat was 200 messages long. Today’s is empty.**
+**The benchmarks ran all night. Half the results are missing.**
 
-> Pick up yesterday’s CSV export. Check which tests passed and tell me what still needs my input. Use $where-are-we
-
-For a new task, review the graph before your agent starts. In a fresh chat, the agent can pick up where you left off using the Markdown plan in your project.
+> Pick up yesterday’s model evaluation. Check the logs and result files so we don’t restart completed or active runs. Flag anything waiting for a GPU and compare accuracy, latency and cost for the runs that finished. Use $where-are-we
 
 ## Install the skill
 
-You’ll need Node.js 22.13 or newer. [Download the skill ZIP](https://github.com/twomatwo/where-are-we/releases/download/v1.1.0/where-are-we-skill-1.1.0.zip), create `.agents/skills/` in your project and extract the ZIP there.
+Open your project and paste this message into your agent’s chat.
 
-Starting from source? Give your agent this prompt with your project path.
-
-> In this repo, run `npm ci` and `npm run pack:skill`. Extract the resulting skill ZIP into `my-project/.agents/skills/` (create it if needed) and check that you can read `where-are-we/SKILL.md` there.
+```text
+Install this skill in the current project’s .agents/skills/ directory and verify that it runs.
+https://github.com/twomatwo/where-are-we/releases/download/v1.1.0/where-are-we-skill-1.1.0.zip
+```
 
 ## Watch the demo
 
