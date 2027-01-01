@@ -145,7 +145,7 @@ export function Board({ root, project, address, presentation }: {
     <Overview key={flow.path} flow={flow} />
     <div className="workspace">
       <section>
-        <div className="panel-heading"><Network />{t('依赖图', 'Dependency graph')}
+        <div className="panel-heading"><Network />{t('流程图', 'Flowchart')}
           <div className="legend" role="group" aria-label={t('按状态突出显示节点', 'Highlight tasks by status')}>
             {(Object.keys(states) as Status[]).map(status => {
               const count = tasks.filter(t => matchesStatus(t, status)).length

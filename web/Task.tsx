@@ -80,7 +80,7 @@ export function Detail({ flow, task, select, enter }: Actions & { flow: Flow; ta
       ) : <p className="muted">{t('本层无前置依赖', 'No dependencies at this level')}</p>}
       {task.detail && <><h3><FileText />{t('任务说明', 'Notes')}</h3><p>{task.detail}</p></>}
       {flow.phase === 'draft' && <p className="note">{t('计划待确认，编辑 workflow.md 可实时预览修改。', 'Pending approval. Edit workflow.md for a live preview.')}</p>}
-      <button className="back" onClick={() => window.scrollTo({ top: 0 })}><ArrowUp />{t('返回依赖图', 'Back to graph')}</button>
+      <button className="back" onClick={() => window.scrollTo({ top: 0 })}><ArrowUp />{t('返回流程图', 'Back to flowchart')}</button>
     </div>
   </aside>
 }
