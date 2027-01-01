@@ -4,14 +4,14 @@
 <p align="center"><strong>A live progress map for your AI agent.</strong></p>
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong><a href="https://twomatwo.github.io/where-are-we/">Try it live ↗</a></strong> · <a href="#install-the-skill">Install</a> · <a href="docs/guide.md">User guide</a></p>
 
-> **9:00**　*To your agent*　“Check all 40 batches. Take your time. I’m getting coffee.”  
-> **9:01**　“Where are we?”  
-> **9:02**　“Where are we?”  
-> **9:03**　*To the coffee machine*　“Where are we?”
+> **11:30**　*To your agent*　“Check all 40 batches and write up the results. Take your time. I’m ordering lunch.”<br>
+> **11:40**　“Where are we?”<br>
+> **11:50**　“Which batch are we on now?”<br>
+> **12:00**　*Delivery app*　“Your lunch is two blocks away.”
 
-**At least the coffee machine has a progress bar.**
+**My lunch has a live map. I didn’t even have to ask.**
 
-So we gave your agent a map. You can see it scanning batch 21 of 40. You can also see why the report is stuck. Your agent needs a device model, and you’re the only one who can flip the thing over and read the sticker.
+So we gave your agent one, too. It’s scanning batch 21 of 40, but the report is on hold until you provide a device model. The one step that needs a human? Flipping the device over to read the sticker.
 
 ![A live graph of 40 batches. Input checks are done, the scan is running, and a missing device model blocks the report. Lightweight local Markdown, a read-only dashboard and optional JSON widgets.](docs/assets/overview-en.svg)
 
